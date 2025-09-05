@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Случайный ответ</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    button {
+      background: #4285f4;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 18px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+    #answer {
+      font-size: 36px;
+      font-weight: bold;
+      margin-top: 20px;
+      height: 50px;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="showAnswer()">?</button>
+  <p id="answer"></p>
+  <script>
+    function showAnswer() {
+      const random = Math.random() < 0.5 ? "ДА" : "НЕТ";
+      document.getElementById("answer").innerText = random;
+      // Меняем цвет текста для наглядности
+      document.getElementById("answer").style.color = random === "ДА" ? "#34A853" : "#EA4335";
+    }
+  </script>
+</body>
+</html>
